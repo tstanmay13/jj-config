@@ -1,0 +1,43 @@
+"$schema" = "https://jj-vcs.github.io/jj/latest/config-schema.json"
+
+[core]
+fsmonitor = "watchman"
+
+[ui]
+pager = 'delta'
+diff-formatter = ':git' # https://jj-vcs.github.io/jj/latest/config/#processing-contents-to-be-paged
+editor = "nvim"
+
+[color]
+ui = true
+
+[colors]
+"diff removed token" = { fg = "bright red", bg = "#400000", underline = false }
+"diff added token" = { fg = "bright green", bg = "#003000", underline = false }
+bookmarks = { fg = "bright green", bold = true }
+tags = "green" 
+timestamp = "default"
+git_head = "blue"
+git_refs = "blue"
+
+[user]
+name = "Tanmay Singh"
+email = "tstanmay13@gmail.com"
+
+[aliases]
+tug = ['bookmark', 'move', '--from', 'closest_bookmark(@)', '--to', 'closest_pushable(@)']
+
+[revsets]
+# log = "@ | base | bookmarks | ::@ & bookmarks() | closest_bookmark(@)::@ "
+log = "@ | ancestors(immutable_heads().., 2) | heads(immutable_heads()) | base"
+
+[revset-aliases]
+'base' = 'main@origin'
+'closest_bookmark(to)' = 'heads(::to & bookmarks())'
+'closest_pushable(to)' = 'heads(::to & mutable() & ~description(exact:"") & (~empty() | merges()))'
+'downstream(x,y)' = '(x::y) & y'
+'bookmarks' = 'downstream(trunk(), bookmarks()) & mine()'
+'bookmarkandheads' = 'bookmarks | (heads(trunk()::) & mine())'
+'curbookmark' = 'latest(::@- & bookmarks())'
+'nextbookmark' = 'roots(@:: & bookmarkandheads)'
+
